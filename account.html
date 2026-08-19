@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account & Orders | BookHaven India</title>
+<link rel="icon" href="assets/book-cover.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .account-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .account-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+    text-align: center;
+  }
+  #account-avatar img, .avatar-fallback-lg {
+    width: 90px; height: 90px; border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 16px;
+  }
+  .avatar-fallback-lg {
+    background: var(--color-primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; font-weight: 700;
+  }
+  #account-name { margin-bottom: 4px; }
+  #account-email { color: var(--color-text-muted); font-size: 0.9rem; display: block; margin-bottom: 10px; }
+  .badge-customer {
+    font-size: 0.72rem; background: var(--color-border); color: var(--color-text);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .account-nav { margin-top: 24px; text-align: left; }
+  .account-nav a, .account-nav button {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 12px 14px; border-radius: 8px;
+    border: none; background: none; font-family: var(--font-sans);
+    font-size: 0.9rem; cursor: pointer; color: var(--color-text); text-align: left;
+    margin-bottom: 4px;
+  }
+  .account-nav a:hover, .account-nav button:hover { background: var(--color-bg); }
+  .order-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .order-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .order-items { font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 12px; }
+  .order-card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--color-border); }
+  .status-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .status-pending { background: #fdf1dc; color: #a97d2e; }
+  .status-processing { background: #e3edfb; color: #1f5fb0; }
+  .status-shipped { background: #e6e6fa; color: #5b4fc4; }
+  .status-delivered { background: #e2f5ec; color: #2e7d5b; }
+  .status-cancelled { background: #fbe4e1; color: #c0392b; }
+  @media (max-width: 800px) {
+    .account-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<meta name="description" content="Buy curated books online in India with secure UPI payments, transparent INR pricing, pre-orders and fast delivery from BookHaven India."><link rel="canonical" href="https://YOUR-DOMAIN.example/account.html"><meta property="og:title" content="My Account & Orders | BookHaven India"><meta property="og:description" content="Buy curated books online in India with secure UPI payments, transparent INR pricing, pre-orders and fast delivery from BookHaven India."><meta property="og:type" content="website"><meta name="twitter:title" content="BookHaven India — Buy books online in India"><meta name="twitter:description" content="Curated books, INR pricing, UPI checkout and pre-orders."></head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div id="account-gate"></div>
+      <div id="account-content" style="display:none;">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Welcome back</span>
+            <h2>My Account</h2>
+          </div>
+        </div>
+        <div class="account-grid">
+          <aside class="account-card">
+            <div id="account-avatar"></div>
+            <h3 id="account-name">—</h3>
+            <span id="account-email">—</span>
+            <div id="account-role-badge"></div>
+            <nav class="account-nav">
+              <a href="#orders"><i class="fa-solid fa-box"></i> Order History</a>
+              <a href="shop.html"><i class="fa-solid fa-book"></i> Continue Shopping</a>
+              <div id="admin-link-wrap" style="display:none;">
+                <a href="admin.html"><i class="fa-solid fa-gauge"></i> Admin Panel</a>
+              </div>
+              <button id="account-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+            </nav>
+          </aside>
+          <div id="orders" >
+            <h3 style="margin-bottom:16px;">Order History</h3>
+            <div id="orders-list"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/api.js"></script>
+<script src="js/commerce.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

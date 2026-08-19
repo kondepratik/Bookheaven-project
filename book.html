@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Details & Price in India | BookHaven India</title>
+<link rel="icon" href="assets/book-cover.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .book-detail-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 50px;
+  }
+  .book-detail-cover img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+  @media (max-width: 768px) {
+    .book-detail-grid { grid-template-columns: 1fr; }
+    .book-detail-cover { max-width: 280px; margin: 0 auto; }
+  }
+</style>
+<meta name="description" content="Buy curated books online in India with secure UPI payments, transparent INR pricing, pre-orders and fast delivery from BookHaven India."><link rel="canonical" href="https://YOUR-DOMAIN.example/book.html"><meta property="og:title" content="Book Details & Price in India | BookHaven India"><meta property="og:description" content="Buy curated books online in India with secure UPI payments, transparent INR pricing, pre-orders and fast delivery from BookHaven India."><meta property="og:type" content="website"><meta name="twitter:title" content="BookHaven India — Buy books online in India"><meta name="twitter:description" content="Curated books, INR pricing, UPI checkout and pre-orders."><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"BookHaven India book catalogue","brand":{"@type":"Brand","name":"BookHaven India"},"offers":{"@type":"AggregateOffer","priceCurrency":"INR","lowPrice":"100","highPrice":"2500","offerCount":"12"}}</script></head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div id="book-detail-wrap">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="related-section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">You May Also Like</span>
+          <h2>Related Books</h2>
+        </div>
+      </div>
+      <div id="related-books" class="book-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/api.js"></script>
+<script src="js/commerce.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/book-detail.js"></script>
+</body>
+</html>
